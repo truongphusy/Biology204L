@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 2 · Biomolecules | Chapman BIOL 204L</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#111}button{background:none;border:0;color:inherit;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px dashed black;outline-offset:3px}svg{width:100%;display:block}nav{position:fixed;top:0;left:0;right:0;padding:12px 3vw;display:flex;align-items:center;justify-content:space-between;background:white;z-index:3}nav button{height:40px;width:125px}#back{width:80px}#back:disabled{visibility:hidden}main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:74px 3vw 36px;align-items:center}h1,p{margin:0}h1{width:min(90vw,730px);margin:12px auto 4vh}header{width:min(60vw,320px)}.flow{display:flex;align-items:flex-start;width:min(100%,1440px);margin:1vh auto 5vh}.step{flex:1;min-width:0}.arrow{width:4%;margin-top:10%}.detail .arrow{margin-top:13%}footer{width:min(77vw,345px)}.example h1{margin:0;width:min(96%,870px)}.plot{width:min(100%,1100px,121vh)}.plot+footer{width:min(94%,555px);margin-top:14px}.detail h1{max-width:560px} [hidden]{display:none!important}
+@media(max-width:820px) and (orientation:portrait){.flow{flex-direction:column;align-items:center;gap:10px}.arrow,.detail .arrow{width:38px;transform:rotate(90deg);margin:10px}.step{width:min(82vw,320px)}h1{margin-bottom:12px}main{justify-content:flex-start}.plot{margin-top:10vh}}
+@media(max-height:550px) and (orientation:landscape){main{padding:43px 3vw 8px}nav{padding:1px 3vw}header{display:none}h1,.detail h1{width:50vw;margin:0 auto}.flow{width:min(94vw,210vh);margin:0 auto}.detail .flow{width:min(94vw,183vh)}footer{width:32vw}.plot{width:115vh}.plot+footer{margin:0;width:58vw}}
+
+.flow{max-width:1160px}.detail .flow{max-width:1080px}.mix,.key{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;gap:10px}.mix>div{width:min(15vw,165px)}.mix>div:nth-child(n+6),.mix:has(:nth-child(7)) div{width:min(12vw,159px)}.recipe h1{margin:0 auto 12px;max-width:480px}.recipe .flow{max-width:min(95vw,850px);margin:0 auto 18px}.recipe .step{margin-top:-2%}.key{margin-bottom:17px;gap:12px 23px}.key svg,footer svg{width:auto;height:clamp(19px,2vw,26px);max-width:100%}footer{width:auto;max-width:94%;display:flex;justify-content:center}footer svg{height:clamp(20px,2.2vw,28px)}.recipe footer svg{height:21px}.key span{max-width:100%}.recipe{padding-top:66px}.prep{width:min(80vw,450px)}.step svg{pointer-events:none}
+@media(max-width:820px) and (orientation:portrait){.mix>div,.mix:has(:nth-child(7)) div{width:min(41vw,155px)}.mix{margin:18px 0}.recipe .step{margin:0}.key{max-width:350px}footer svg,.recipe footer svg{height:auto;width:100%}footer{width:min(94%,430px)}.recipe .arrow{margin:9px}.recipe h1{margin-top:12px}}
+</style>
+<nav><button id="back" aria-label="Back"></button><button id="full" aria-label="Fullscreen"></button></nav><main id="page" tabindex="-1"></main><template id="sample"><svg viewBox="0 0 930 490" stroke="#111" stroke-width="7" fill="none"><path d="M115 46V425H861M115 425L822 51"/><circle cx="240" cy="344" r="13" fill="#111"/><circle cx="380" cy="299" r="13" fill="#111"/><circle cx="520" cy="190" r="13" fill="#111"/><circle cx="660" cy="148" r="13" fill="#111"/><circle cx="800" cy="65" r="13" fill="#111"/></svg></template><template id="label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 50" aria-hidden="true"><g transform="translate(174 7)" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M19 5C14 -2 3 3 2 17S11 36 18 27L19 18L11 19"/><path d="M29 31Q30 18 29 2C51 -1 51 15 30 17Q38 24 46 31"/><path d="M52 31Q57 15 63 2Q67 16 72 31M56 21L68 20"/><path d="M79 31L80 3C105 -1 101 20 80 17"/><path d="M105 2Q106 16 104 31M122 1L121 30M105 17L121 15"/><path d="M143 3L154 2M149 3L148 31M142 31L154 30"/><path d="M162 31L163 2Q172 19 180 30L181 1"/><path d="M219 2L204 3L203 31L219 30M204 16L216 15"/><path d="M226 2Q235 16 244 31M244 2L226 31"/><path d="M269 6C261 -4 250 7 251 20S263 34 269 26"/><path d="M293 3L278 2L277 30Q284 31 293 30M278 16L290 16"/><path d="M302 2Q300 17 301 31L316 30"/></g></svg></template>
+<script>
+const $=id=>document.getElementById(id),page=$('page')
+const pen=(d,w=2.7,f='none')=>'<path d="'+d+'" stroke-width="'+w+'" fill="'+f+'"/>'
+const group=(x,y,s,body,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+body+'</g>'
+const svg=(w,h,c)=>'<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'" stroke="#111" fill="none" stroke-linejoin="round" stroke-linecap="round">'+c+'</svg>'
+const alphabet={
+m:'M1 16V6L1 9Q5 2 5 10V16V9Q10 2 10 10V16',A:'M0 16L5 0Q7 6 10 16M2 11L8 10',B:'M1 16V0C12 -1 11 7 2 7Q15 7 9 14Q7 16 1 16',C:'M10 2C-2 -8 -3 24 10 14',D:'M1 0L1 16C14 16 13 0 1 0',E:'M10 0L1 0L0 16H10M1 8L8 7',F:'M1 16V0H10M2 8L8 7',G:'M10 2C0 -7 -4 19 6 16Q11 15 10 8H6',H:'M0 0L0 16M10 0L9 16M0 8L10 7',I:'M1 0H9M5 0V16M1 16H9',J:'M2 0H10M8 1V12Q6 20 0 13',K:'M1 0L0 16M10 0L1 9L10 16',L:'M1 0L0 16L10 16',M:'M0 16L1 0L5 10L10 0L11 16',N:'M0 16V0L10 16V0',O:'M5 0C-2 0 -2 17 5 16C12 16 12 0 5 0',P:'M1 16V0C13 -2 13 10 1 9',Q:'M5 0C-2 0 -2 17 5 16C12 16 12 0 5 0M6 12L11 17',R:'M1 16V0C14 -1 12 9 1 8L10 16',S:'M10 2C3 -4 -5 5 5 8C16 12 6 20 0 14',T:'M0 0H10M5 1L4 16',U:'M0 0Q-2 17 5 16Q11 17 10 0',V:'M0 0L5 16L10 0',W:'M0 0L2 16L6 6L9 16L11 0',X:'M0 0L10 16M10 0L0 16',Y:'M0 0L5 8L10 0M5 8V16',Z:'M0 0L10 0L0 16H10',
+0:'M5 0C-1 0 -1 16 5 16C12 16 11 0 5 0',1:'M1 4L6 0V16M1 16H10',2:'M0 4C3 -5 19 0 0 16H10',3:'M0 2C9 -4 13 6 4 7C15 7 10 20 0 14',4:'M7 0L0 10H10M8 5V16',8:'M5 8C-9 0 18 -5 5 8C-10 19 19 19 5 8','+':'M0 8H10M5 3V13','-':'M1 8L9 8','=':'M0 6H10M0 11H10','/':'M10 0L0 16','·':'M5 8L5 9','?':'M1 3Q4 -2 9 2Q12 6 5 9V11M5 15V16','&':'M10 10Q4 20 1 14C-2 10 12 4 7 1C0 -3 -2 6 11 16'}
+function txt(str,x,y,h=16,limit=296){
+let s=Math.min(h/16,limit/(str.length*14-4))
+return group(x-(str.length*14-4)*s/2,y,s,[...str].map((c,i)=>c==' '?'':group(i*14,Math.sin(i*7)*.48,1,pen(alphabet[c],1.88),Math.cos(i*11)*2.7)).join(''))}
+function line(t,h=18){let w=t.length*14+14;return svg(w,26,txt(t,w/2,5,16,w))}
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const hatch=(x,y,n,h,step=3)=>many(n,i=>pen('M'+(x+i*step)+' '+(y+Math.sin(i))+'l'+(-h*.46)+' '+h,1.1))
+const arrow=pen('M3 17Q21 14 48 16M36 6L49 16L36 24',3.4)
+const paper=pen('M55 22L243 20L247 168L53 170Z',2.9,'white')+pen('M57 175L251 172L248 26',1.6)+hatch(63,174,60,4)
+const pencil=group(203,134,1,pen('M0 0L4 -22L80 -100L94 -86L20 -7Z',2.5,'white')+pen('M0 0L2 -9L8 -4Z',1.5,'black')+pen('M4 -22L20 -7M11 -17L86 -93M70 -89L84 -76M66 -85L80 -72',1.7)+pen('M16 -12L77 -75',3.6))
+const laptop=pen('M42 135L43 20Q43 13 50 13L249 12Q258 12 258 20L257 135L285 164Q282 174 271 174L28 175Q16 174 15 165L42 135Z',3,'white')+pen('M53 24L247 23L246 124H54ZM42 135L257 135M16 165L284 164M126 162L131 154H169L174 162',2)+many(3,i=>pen('M'+(54-i*5)+' '+(140+i*5)+'h'+(192+10*i),1.4))+many(18,i=>pen('M'+(55+i*11)+' 140l'+(i-9)*.5+' 10',1))+hatch(32,176,60,4,4)+group(61,27,.19,$('sample').innerHTML.replace('<svg ','<svg width="930" height="490" '))
+Object.assign(alphabet,{
+"5":"M10 0H2L1 7C13 2 13 21 0 14","6":"M9 1Q1 -2 1 11C1 19 11 17 10 11Q9 5 1 9","7":"M0 0H10L3 16","9":"M9 7C-2 15 -2 -2 6 0Q13 1 6 16",
+".":"M5 15V16","'":"M5 0L4 4","%":"M0 16L10 0M2 0C-1 0 -1 5 2 5S5 0 2 0M8 11C5 11 5 16 8 16S11 11 8 11",
+"²":"M1 1C7 -6 11 0 1 6H9","ε":"M10 5C1 1 -2 10 6 10C-3 10 0 20 10 15","y":"M0 4L5 15M10 4L3 21","x":"M0 5L10 16M10 5L0 16","b":"M1 0V16M1 9C12 -4 13 23 1 15","c":"M10 6C0 0 -4 21 10 15"})
+const shade=(x,y,n)=>hatch(x,y,n,5,4)
+const oval=(x,y,w,h,f='white')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+f+'" stroke-width="2.1"/>'
+const drop=(x,y,s=1)=>group(x,y,s,pen('M0 0C-2 8 -14 17 -7 24C1 33 13 24 7 14Z',2.3,'white')+pen('M-4 17Q-6 21 -2 23',1.4))
+function tube(x,y,s,id='',level=57,style=0){
+let t=pen('M-19 2L-18 104C-18 132 18 132 18 104L19 2',2.9,'white')+oval(0,1,21,4)+pen('M-12 11L-12 45M13 23L13 56',1.3)
+if(level)t+=pen('M-17 '+level+'q15 5 34 0',2)+hatch(-7,level+6,8,14)+pen('M-13 87Q-15 111 -8 114',1.4)
+if(style==1)t+=many(7,i=>oval(10*Math.sin(i*4),68+7*i,2+i%3,3,'#333'))
+if(style==2)t+=pen('M-16 58q15 4 32 0M-16 61q14 4 32 0M-16 64q15 4 32 0',2.5)
+return group(x,y,s,t+txt(id,0,17,18,29))}
+const bottle=(id)=>pen('M102 16L102 43Q102 51 80 63L81 150Q81 161 95 161H205Q220 161 220 149L219 65Q198 51 198 42V16Z',3,'white')+pen('M98 6H202V27H98Z',3,'white')+many(20,i=>pen('M'+(103+5*i)+' 10v13',1.35))+pen('M82 75L218 74M82 130H219',2)+txt(id,150,94,18,125)+hatch(92,136,41,17)+shade(88,165,33)
+const mortar=pen('M53 76Q55 126 111 150L103 163Q148 170 198 163L190 149Q243 126 249 76Z',3,'white')+oval(151,76,98,19)+pen('M71 78Q86 71 94 78L110 70L124 79L139 72L167 83L193 77L226 81Q157 101 71 78Z',2,'white')+pen('M145 89Q144 75 163 66L220 5C240 -8 258 11 242 25L180 80L175 90Q160 94 145 89Z',3,'white')+pen('M179 72L232 24M68 99Q84 133 117 140',1.6)+hatch(200,101,11,23)+shade(104,169,26)+txt('FOOD',146,111,15)
+const cylinder=pen('M120 14L121 147L90 158L94 168H207L210 158L180 147L181 15L195 7Q135 2 120 14ZM120 14Q147 19 181 15M91 158H209',2.7,'white')+many(15,i=>pen('M122 '+(28+i*8)+'h'+(i%5?10:22),1.6))+pen('M122 79Q151 96 179 79M152 88H201M166 81L152 88L166 94',2.1)+hatch(139,101,14,26)+shade(100,171,28)+pen('M208 88Q230 62 257 88Q232 108 208 88Z',2)+oval(232,88,7,8,'black')
+const pip=pen('M-7 0H7L6 121L1 139H-1L-6 121Z',2.1,'white')+many(15,i=>pen('M-5 '+(10+7*i)+'h'+(i%5?4:9),1.2))
+const pump=group(112,13,.86,pen('M-8 1H8V17H14V70H-14V17H-8ZM-11 1V-5H11V1Z',3,'white')+oval(15,40,9,15)+hatch(14,30,4,17)+group(0,70,.85,pip),-23)
+const transfer=pen('M-5 51C-29 -15 28 -15 5 51L4 127L1 140H-1L-4 127ZM-5 68H5M-4 102H4',2.5,'white')+pen('M-7 15Q-11 23 -7 36',1.5)
+const pipettes=group(98,12,1,transfer,-19)+drop(149,151,.76)+txt('1 mL',203,74,13)+txt('0.5 mL',215,107,13)+pen('M128 74H170M140 107H171',1.6)
+const measure=group(-10,6,.96,cylinder.split('M152 88')[0]+'" stroke-width="2.1"/>'+hatch(139,101,14,26))+group(104,8,.9,pump)+group(76,15,.88,transfer,15)
+const rack=(labels)=>labels.map((v,i)=>tube(150+(i-(labels.length-1)/2)*Math.min(60,265/labels.length),23,labels.length>5?.81:1.05,v)).join('')+pen('M20 93L280 92V105L20 106ZM24 106L23 158L277 157V105M20 158V166H280V157Z',2.4,'white')+shade(25,170,64)
+const timer=n=>oval(150,96,72,70)+pen('M144 25V13H137V4H163V13H156V25M196 41L208 28L216 36L205 48',2.6)+many(12,i=>group(150,96,1,pen('M0 -62V-54',2),i*30))+txt(n,150,73,23)+txt('MIN',150,111,15)+shade(119,169,17)
+const bath=pen('M40 139H260L272 162V177H28V163ZM29 162H270',2.5,'white')+oval(238,151,8,6)+many(5,i=>tube(80+35*i,17,.9,String(i+1)))+pen('M55 55L60 136Q149 144 240 136L245 55L254 47L226 54H55Z',2.8,'white')+pen('M57 87Q100 83 148 87T242 86M65 61H94M65 76H80M65 103H95',1.9)+many(14,i=>oval(75+11*i,117+Math.sin(i*7)*11,2+i%3,3))+txt('250 mL',150,62,14)
+const mixer=pen('M88 113H210L228 160L222 172H79L72 159ZM74 158H227M108 113L107 95H192V113',2.8,'white')+oval(150,95,42,9)+oval(191,136,12,11)+hatch(92,128,11,19)+group(165,1,.75,tube(0,0,1),9)+pen('M131 40Q90 53 129 63M118 49L129 63L111 65M186 58Q227 47 188 37M205 34L188 37L198 49',2.5)+shade(80,176,35)
+const split=group(43,65,.48,arrow)
+const cuv=id=>pen('M-21 8L7 0L23 7L22 109L-5 118L-22 109ZM-21 8L-5 15L23 7M-5 15V118M-21 38L-5 45L22 37M-17 31L-13 24L-9 31Z',2.3,'white')+many(6,i=>pen('M'+(i*4-2)+' 48v59',.9))+txt(id,8,20,14,18)
+const spec=pen('M156 129C125 135 121 177 66 171S15 117 52 90',3)+group(10,1,.64,laptop.split('<g transform="translate(61 ')[0])+pen('M57 61L71 57L79 42L86 60L106 58L117 31L128 58L151 57',2.1)+pen('M153 103L181 73H263L284 102V151L271 163H169L153 149ZM154 103H283M155 144H283',3,'white')+pen('M202 85L233 84L240 95H197Z',2,'#222')+group(219,20,.62,cuv('B'))+hatch(171,118,13,16)+oval(259,128,4,4)+shade(170,166,26)
+const xfer=tube(58,21,1.05,'1')+group(109,73,1.3,arrow)+group(234,32,1.06,cuv('1'))+shade(39,158,11)+shade(212,161,13)
+const record=paper+many(5,i=>pen('M68 '+(48+i*24)+'l162 -2',1.6))+many(4,i=>pen('M'+(100+i*35)+' 33l1 120',1.55))+pencil
+const lipid=tube(95,18,1.16,'',55,1)+tube(205,18,1.16,'',55,2)+txt('OR',150,77,14)
+const laws=txt('y = mx + b',150,25,24)+txt('A = εc    ',150,78,24)+txt('b = 0',222,135,17)+pen('M249 58Q267 91 240 124M240 111V124L254 120',2)
+const six=['B','1','2','3','4','5','X']
+const five=['1','2','3','4','5'],three=five.slice(0,3)
+const graph=pen('M40 13L39 149L268 150M40 149L252 22',2.7)+many(5,i=>oval(79+i*41,[121,105,71,57,25][i],4,4,'black'))+txt('BSA %',153,164,12)+group(14,84,1,txt('ABSORBANCE',0,0,12),-90)
+const samples=group(72,29,1.04,cuv('1'))+group(149,29,1.04,cuv('2'))+group(228,29,1.04,cuv('X'))
+const foods=[['GLUCOSE','2 mL'],['SUCROSE','2 mL'],['STARCH','2 mL'],['PEA-SIZED FOOD','+ 2 mL DI WATER'],['DI WATER','2 mL']]
+const recipes={4:foods,5:foods,6:[['DI WATER','2 mL'],['OLIVE OIL','2 mL'],['PEA-SIZED FOOD','+ 2 mL DI WATER']],7:[['DI WATER','5 mL'],['BSA','5 mL'],['GENEROUS FOOD','+ 5 mL DI WATER']],8:[['WATER','1 mL'],...five.map(i=>['0.'+i+'% BSA','1 mL']),['UNKNOWN','1 mL']]}
+const keys={4:['LIGHT BLUE','BLUE-GREEN','GREEN','YELLOW','ORANGE/RED','RED/DARK BROWN'],5:['YELLOW-BROWN','VIOLET/BLUE/BLACK'],6:['RED/PINK FAT DROPLETS OR TOP LAYER'],7:['BLUE','VIOLET']}
+const pages=[
+['BIOMOLECULES',[measure,'MEASURING','VOLUMES',1],[mortar,'QUALITATIVE TESTS','YOUR FOOD',2],[spec,'QUANTITATIVE TEST','PROTEIN',3]],
+['1 · MEASURING',[cylinder,'GRADUATED CYLINDER','BOTTOM OF MENISCUS'],[pump,'GRADUATED PIPET','USE A PUMP'],[pipettes,'TRANSFER PIPET','SMALL VOLUMES / DROPS']],
+['2 · QUALITATIVE TESTS',[bath,"BENEDICT'S",'REDUCING SUGARS',4],[bottle('IODINE'),"LUGOL'S IODINE",'STARCH',5],[lipid,'SUDAN IV','LIPIDS',6],[bottle('BIURET'),'BIURET','PROTEIN',7]],
+['3 · QUANTITATIVE PROTEIN',[rack(six),'PREPARE TUBES','B · 1-5 · X',8],[spec,'SPECTROPHOTOMETER','ABSORBANCE',9],[laptop,'GRAPH IN EXCEL','STANDARD CURVE',10]],
+["BENEDICT'S · SUGARS",[bottle("BENEDICT'S"),'ADD 2 mL EACH',"BENEDICT'S REAGENT"],[bath,'BOILING BATH','3 MIN · USE TUBE HOLDER'],[timer('1'),'COOL IN RACK','RECORD IN TABLE']],
+["LUGOL'S · STARCH",[bottle('IODINE'),'5 DROPS EACH',"LUGOL'S IODINE"],[mixer,'VORTEX EACH','NO HEAT'],[record,'RECORD IN TABLE','COMPARE CONTROLS']],
+['SUDAN IV · LIPIDS',[bottle('SUDAN IV'),'10 DROPS EACH','SUDAN IV'],[mixer,'PARAFILM + VORTEX','THEN ADD 2 mL DI WATER EACH'],[lipid,'STAND 5 MIN','RECORD IN TABLE']],
+['BIURET · PROTEIN',[mixer,'VORTEX FOOD','TUBE 3'],[bottle('BIURET'),'7 mL BIURET EACH','GENTLY SHAKE · NO HEAT'],[timer('1'),'WAIT 1 MIN','RECORD IN TABLE']],
+['PROTEIN STANDARDS',[bottle('BIURET'),'5.5 mL BIURET EACH','PARAFILM + VORTEX'],[timer('5'),'WAIT 5 MIN','VORTEX AGAIN'],[xfer,'TRANSFER 3 mL EACH','MATCH CUVETTE LABELS']],
+['SPECTROPHOTOMETER',[spec,'USB + LOGGER PRO','CALIBRATE · WARM UP'],[group(143,11,1.3,cuv('B')),'BLANK B','FINISH CALIBRATION · 0.000'],[samples,'READ 1-5 THEN X','RECORD FIRST ABSORBANCE']],
+['STANDARD CURVE',[graph,'XY SCATTER · 1-5 ONLY','TITLE + AXIS LABELS'],[laptop,'LINEAR TRENDLINE','SHOW EQUATION + R²'],[laws,"BEER'S LAW",'FIND c FOR X']]]
+const notes=['SELECT A DRAWING FOR DETAILS','READ AT EYE LEVEL','CRUSH YOUR FOOD AS NEEDED · SELECT A TEST','SELECT A DRAWING FOR DETAILS','250 mL BEAKER · HALF FULL OF TAP WATER + BOILING CHIPS','SUMMARIZE BOTH CARBOHYDRATE TESTS','SUDAN STAINS THE FAT','COMPARE WITH CONTROLS','LABEL CUVETTE SIDES · USE CLEAN PIPETS','ARROW FORWARD · SEE APPENDIX A','SET INTERCEPT TO ZERO · R² IN APPENDIX B']
+function extras(k){
+if(!recipes[k])return ''
+let rows=recipes[k],ids=k===8?six:five
+return '<section class="mix">'+rows.map(([name,qty],i)=>'<div role="img" aria-label="Tube '+ids[i]+' '+name+' '+qty+'">'+svg(182,157,tube(91,6,.76,ids[i])+txt(name,91,110,13,171)+txt(qty,91,134,13,171))+'</div>').join('')+'</section>'
+}
+function key(k){
+if(!keys[k])return ''
+return '<section class="key" aria-label="Reference key">'+keys[k].map((t,i)=>'<span aria-label="'+t+'">'+line((k!==6?(i?'+ ':'- '):'')+t)+'</span>').join('')+'</section>'
+}
+const path=[0]
+function render(){
+let k=path.at(-1),data=pages[k]
+$('back').disabled=!k
+page.className=recipes[k]?'recipe detail':k===2?'':'detail'
+let body='<div class="flow">'+data.slice(1).map(([drawing,name,sub,to],i)=>{
+let tag=to?'button':'div'
+let num=k?'':pen('M149 3C174 2 174 38 150 39C126 39 125 4 149 3Z',2.4)+txt(String(i+1),150,12,17)
+return (i&&k!==2&&k!==1?'<div class="arrow">'+svg(52,32,arrow)+'</div>':'')+'<'+tag+' class="step" aria-label="'+name+' '+sub+'" '+(to?'data-go="'+to+'"':'role="img"')+'>'+svg(300,310,num+group(5,52,.97,drawing)+(name=='GRAPH IN EXCEL'?group(38,244,.71,'<g stroke-width="3.5">'+$('label').content.firstElementChild.firstElementChild.innerHTML+'</g>'):txt(name,150,244,19,278))+txt(sub,150,281,14,273))+'</'+tag+'>'
+}).join('')+'</div>'
+page.innerHTML=(!k?'<header aria-label="Chapman BIOL 204L Lab 2">'+line('CHAPMAN · BIOL 204L · LAB 2')+'</header>':'')+'<h1 aria-label="'+(data?data[0]:'Graph in Excel')+'">'+(data?line(data[0]):$('label').innerHTML)+'</h1>'+extras(k)+body+key(k)+'<footer aria-label="'+notes[k]+'">'+line(notes[k])+'</footer>'
+scrollTo(0,0)
+}
+let positions=[]
+page.onclick=e=>{let b=e.target.closest('[data-go]');if(!b)return;positions.push(scrollY);path.push(+b.dataset.go);render();$('back').focus({preventScroll:true})}
+$('back').onclick=()=>{if(path.length<2)return;let old=path.pop();render();scrollTo(0,positions.pop());page.querySelector('[data-go="'+old+'"]').focus({preventScroll:true})}
+document.onkeydown=e=>{if(e.key==='Escape'&&!document.fullscreenElement)$('back').click()}
+$('back').innerHTML=line('BACK').replace('</svg>',group(-2,18,.33,arrow,180)+'</svg>').replace('0 0 70 26','-24 0 94 26')
+let fs=false
+function refresh(){let name=document.fullscreenElement||fs?'EXIT FULL':'FULLSCREEN';$('full').innerHTML=line(name);$('full').setAttribute('aria-label',name)}
+$('full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if(fs){fs=false;document.querySelector('nav').style.position='fixed';page.style.zoom=''}else try{await document.documentElement.requestFullscreen()}catch{fs=true;page.style.zoom='1.18'}refresh()}
+document.onfullscreenchange=refresh;refresh();render()
+</script></html>
